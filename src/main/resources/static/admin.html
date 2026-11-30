@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-dark p-3">
+
+    <div class="container">
+
+        <h3 class="text-white">
+
+            Product Management System
+
+        </h3>
+
+        <form action="/logout" method="post">
+
+            <input type="hidden"
+                   id="logoutCsrf"
+                   name="_csrf">
+
+            <button class="btn btn-danger">
+
+                Logout
+
+            </button>
+
+        </form>
+
+    </div>
+
+</nav>
+
+<div class="container mt-4">
+
+    <h2>Admin Dashboard</h2>
+
+    <p class="text-muted">
+
+        Manage all submitted products.
+
+    </p>
+
+    <!-- DASHBOARD CARDS -->
+
+    <div class="row mt-4">
+
+        <div class="col-md-6 mb-3">
+
+            <div class="card bg-primary text-white p-4">
+
+                <h5>Total Products</h5>
+
+                <h2 id="totalProducts">0</h2>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+            <div class="card bg-warning p-4">
+
+                <h5>Low Stock Products</h5>
+
+                <h2 id="lowStock">0</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SEARCH -->
+
+    <h4 class="mt-4">Search Products</h4>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-2">
+
+            <input type="text"
+                   id="searchName"
+                   class="form-control"
+                   placeholder="Product Name">
+
+            <button onclick="searchProducts()"
+                    class="btn btn-primary mt-2">
+
+                Search
+
+            </button>
+
+        </div>
+
+        <div class="col-md-4 mb-2">
+
+            <input type="text"
+                   id="searchCategory"
+                   class="form-control"
+                   placeholder="Category">
+
+            <button onclick="filterCategory()"
+                    class="btn btn-success mt-2">
+
+                Filter Category
+
+            </button>
+
+        </div>
+
+        <div class="col-md-4 mb-2">
+
+            <input type="number"
+                   id="minPrice"
+                   class="form-control"
+                   placeholder="Minimum Price">
+
+            <button onclick="filterPrice()"
+                    class="btn btn-warning mt-2">
+
+                Filter Price
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="mt-3">
+
+        <button onclick="loadProducts()"
+                class="btn btn-secondary">
+
+            Show All Products
+
+        </button>
+
+        <button onclick="loadTopStock()"
+                class="btn btn-info">
+
+            Top Stock
+
+        </button>
+
+    </div>
+
+    <!-- PRODUCT TABLE -->
+
+    <h4 class="mt-4">All Products</h4>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Product Name</th>
+
+                    <th>Category</th>
+
+                    <th>Price</th>
+
+                    <th>Quantity</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="productTable">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="admin.js"></script>
+
+</body>
+
+</html>

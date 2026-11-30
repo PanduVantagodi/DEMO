@@ -1,0 +1,67 @@
+body {
+
+    background-color: #f4f6f9;
+
+    font-family: Arial, sans-serif;
+
+}
+
+.navbar h3 {
+
+    font-size: 22px;
+
+    margin: 0;
+
+}
+
+.card {
+
+    border: none;
+
+    border-radius: 12px;
+
+}
+
+.card h2 {
+
+    font-weight: bold;
+
+}
+
+.form-control {
+
+    padding: 10px;
+
+    border-radius: 6px;
+
+}
+
+.btn {
+
+    border-radius: 6px;
+
+}
+
+.table {
+
+    background-color: white;
+
+}
+
+.table th {
+
+    text-align: center;
+
+}
+
+.table td {
+
+    vertical-align: middle;
+
+}
+
+h2, h4 {
+
+    color: #222;
+
+}
